@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Portfolio (GitHub Pages)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <!-- Login View -->
+  <section class="login-screen" id="login-screen" hidden>
+    <div class="login-card">
+      <span class="eyebrow">Private GitHub Admin</span>
+      <h1>Portfolio Admin</h1>
+      <p class="login-sub">Sign in with a GitHub Fine-Grained Token (scoped to this repository's <strong>Contents: Read &amp; Write</strong>). Your token stays only in this browser and is never saved in your repository.</p>
+
+      <form id="login-form" novalidate>
+        <label class="field">
+          <span>GitHub Username / Owner</span>
+          <input type="text" id="gh-owner" placeholder="e.g. your-username" autocomplete="username" required>
+        </label>
+        <label class="field" style="margin-top: 0.75rem;">
+          <span>Repository Name</span>
+          <input type="text" id="gh-repo" placeholder="e.g. portfolio" required>
+        </label>
+        <label class="field" style="margin-top: 0.75rem;">
+          <span>Branch</span>
+          <input type="text" id="gh-branch" value="main" placeholder="main" required>
+        </label>
+        <label class="field" style="margin-top: 0.75rem;">
+          <span>GitHub Personal Access Token</span>
+          <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="current-password" required>
+        </label>
+        <label style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.85rem; font-size: 0.84rem; color: var(--text-muted); cursor: pointer;">
+          <input type="checkbox" id="gh-remember" style="width: auto; accent-color: var(--accent);">
+          <span>Remember token on this device</span>
+        </label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Connect &amp; Sign In</button>
+      </form>
+
+      <a href="./" class="back-link">← Back to public portfolio</a>
+    </div>
+  </section>
+
+  <!-- Dashboard View -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="./" class="brand-mark" title="View public site">Portfolio Admin</a>
+        <span class="save-badge" id="save-badge">All changes saved</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="./" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Preview Site ↗</a>
+        <button type="button" class="btn btn-primary btn-sm" id="save-all-btn">Save &amp; Publish</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Editor sections">
+        <button type="button" class="tab-btn is-active" data-tab="profile">Profile &amp; Stats</button>
+        <button type="button" class="tab-btn" data-tab="experience">Experience</button>
+        <button type="button" class="tab-btn" data-tab="projects">Projects</button>
+        <button type="button" class="tab-btn" data-tab="skills">Skills</button>
+        <button type="button" class="tab-btn" data-tab="education">Education</button>
+        <button type="button" class="tab-btn" data-tab="contact">Contact &amp; Social</button>
+        <button type="button" class="tab-btn" data-tab="media">Photo &amp; Resume</button>
+
+        <div class="sidebar-meta">
+          <small>Connected repo</small>
+          <span id="repo-indicator">—</span>
+          <small style="margin-top: 0.5rem;">Last saved</small>
+          <span id="last-saved">—</span>
+        </div>
+      </aside>
+
+      <main class="editor-main">
+        <!-- Profile Tab -->
+        <section class="panel is-active" data-panel="profile">
+          <div class="panel-head">
+            <h2>Profile &amp; Highlights</h2>
+            <p>Changes commit directly to <code>data/portfolio.json</code> on GitHub. GitHub Pages updates in ~30–60 seconds.</p>
+          </div>
+          <div class="card form-grid">
+            <label class="field">
+              <span>Full Name</span>
+              <input type="text" id="prof-name" maxlength="100" placeholder="Your Name">
+            </label>
+            <label class="field">
+              <span>Professional Title</span>
+              <input type="text" id="prof-title" maxlength="140" placeholder="e.g. B.Tech Final Year — Cybersecurity">
+            </label>
+            <label class="field">
+              <span>Availability Badge</span>
+              <input type="text" id="prof-badge" maxlength="60" placeholder="e.g. Open to Opportunities">
+            </label>
+            <label class="field">
+              <span>Location</span>
+              <input type="text" id="prof-location" maxlength="100" placeholder="e.g. Hyderabad">
+            </label>
+            <label class="field field-full">
+              <span>Professional Introduction</span>
+              <textarea id="prof-intro" rows="4" maxlength="1200" placeholder="Write a concise summary of your experience and value..."></textarea>
+            </label>
+          </div>
+
+          <div class="subhead">
+            <div>
+              <h3>Highlight Stats</h3>
+              <p>Up to 6 short metrics displayed below the hero section.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="add-stat-btn">+ Add Stat</button>
+          </div>
+          <div class="list-stack" id="stats-editor"></div>
+        </section>
+
+        <!-- Experience Tab -->
+        <section class="panel" data-panel="experience">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Work Experience</h2>
+              <p>Add roles in reverse chronological order. One bullet highlight per line.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="add-exp-btn">+ Add Role</button>
+          </div>
+          <div class="list-stack" id="experience-editor"></div>
+        </section>
+
+        <!-- Projects Tab -->
+        <section class="panel" data-panel="projects">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Projects</h2>
+              <p>Showcase key analyses, apps, tools, or case studies.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="add-proj-btn">+ Add Project</button>
+          </div>
+          <div class="list-stack" id="projects-editor"></div>
+        </section>
+
+        <!-- Skills Tab -->
+        <section class="panel" data-panel="skills">
+          <div class="panel-head">
+            <h2>Technical Skills</h2>
+            <p>Add skills with an optional category so they group neatly on the public site.</p>
+          </div>
+
+          <div class="card add-skill-bar">
+            <label class="field">
+              <span>Skill Name</span>
+              <input type="text" id="new-skill-name" maxlength="60" placeholder="e.g. Network Security">
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <input type="text" id="new-skill-category" maxlength="40" list="skill-category-suggestions" placeholder="e.g. Cybersecurity">
+              <datalist id="skill-category-suggestions">
+                <option value="Programming"></option>
+                <option value="Cybersecurity"></option>
+                <option value="Web & Tech"></option>
+                <option value="Tools"></option>
+                <option value="General"></option>
+              </datalist>
+            </label>
+            <button type="button" class="btn btn-primary" id="add-skill-btn">+ Add Skill</button>
+          </div>
+
+          <div class="card">
+            <div class="chips-editor" id="skills-editor"></div>
+          </div>
+        </section>
+
+        <!-- Education Tab -->
+        <section class="panel" data-panel="education">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Education</h2>
+              <p>List your degrees, certifications, percentages/CGPA, and academic details.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="add-edu-btn">+ Add Education</button>
+          </div>
+          <div class="list-stack" id="education-editor"></div>
+        </section>
+
+        <!-- Contact Tab -->
+        <section class="panel" data-panel="contact">
+          <div class="panel-head">
+            <h2>Contact &amp; Social Links</h2>
+            <p>Leave any field blank to hide it from the public portfolio.</p>
+          </div>
+          <div class="card form-grid">
+            <label class="field">
+              <span>Email Address</span>
+              <input type="email" id="contact-email" maxlength="140" placeholder="you@example.com">
+            </label>
+            <label class="field">
+              <span>Phone Number</span>
+              <input type="tel" id="contact-phone" maxlength="50" placeholder="+91 98765 43210">
+            </label>
+            <label class="field">
+              <span>Display Location</span>
+              <input type="text" id="contact-location" maxlength="120" placeholder="Hyderabad">
+            </label>
+            <label class="field">
+              <span>LinkedIn URL</span>
+              <input type="url" id="contact-linkedin" maxlength="500" placeholder="https://linkedin.com/in/your-profile">
+            </label>
+            <label class="field">
+              <span>GitHub URL</span>
+              <input type="url" id="contact-github" maxlength="500" placeholder="https://github.com/your-username">
+            </label>
+            <label class="field">
+              <span>Personal Website URL</span>
+              <input type="url" id="contact-website" maxlength="500" placeholder="https://yourwebsite.com">
+            </label>
+          </div>
+        </section>
+
+        <!-- Media Tab -->
+        <section class="panel" data-panel="media">
+          <div class="panel-head">
+            <h2>Photo &amp; Resume Uploads</h2>
+            <p>Files commit immediately to <code>uploads/</code> in your GitHub repository and update <code>data/portfolio.json</code>.</p>
+          </div>
+
+          <div class="media-grid">
+            <div class="card media-card">
+              <h3>Profile Photo</h3>
+              <p class="muted">JPG, PNG, or WebP · Max 2 MB. Best ratio: portrait (4:5).</p>
+              <div class="photo-preview" id="admin-photo-preview">
+                <span id="admin-photo-empty">No photo uploaded</span>
+                <img id="admin-photo-img" alt="Uploaded portrait preview" hidden>
+              </div>
+              <div class="drop-zone" id="photo-drop-zone">
+                <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" hidden>
+                <p>Drag &amp; drop an image here or</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="photo-pick-btn">Choose Photo</button>
+              </div>
+              <div class="media-actions">
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="photo-remove-btn" hidden>Remove Photo</button>
+              </div>
+            </div>
+
+            <div class="card media-card">
+              <h3>Resume File</h3>
+              <p class="muted">PDF, DOC, or DOCX · Max 10 MB. Visitors download this via the hero button.</p>
+              <div class="resume-status" id="resume-status">
+                <strong id="resume-file-name">No resume uploaded</strong>
+                <span id="resume-file-meta" class="muted">Upload a file to enable the Download Resume button.</span>
+              </div>
+              <div class="drop-zone" id="resume-drop-zone">
+                <input type="file" id="resume-input" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+                <p>Drag &amp; drop your resume here or</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="resume-pick-btn">Choose Resume</button>
+              </div>
+              <div class="media-actions">
+                <a href="#" class="btn btn-secondary btn-sm" id="resume-test-link" download hidden>Download Test</a>
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="resume-remove-btn" hidden>Remove Resume</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "profile": {
+    "name": "Tarigoppula Chandu",
+    "title": "B.Tech Final Year — Cybersecurity",
+    "badge": "Open to Opportunities",
+    "intro": "Final-year B.Tech student specializing in Cybersecurity with foundational skills in C, C++, Python, and Web Development. I will be updating more details, projects, and experience soon.",
+    "location": "hyderabad",
+    "photoUrl": "uploads/profile-1798815453309-c5068145.jpg",
+    "resume": {
+      "url": "uploads/resume-1798655618469-528ff7af.docx",
+      "originalName": "Chandu CV.docx",
+      "size": 28767,
+      "uploadedAt": "2026-12-30T18:33:38.473Z"
+    },
+    "stats": [
+      {
+        "value": "B.Tech",
+        "label": "Final Year (Cybersecurity)"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "id": "exp-myd4f8s5-i8cw",
+      "role": "Data Analytic",
+      "company": "Zaalima Development pvt.ltd",
+      "location": "karnataka",
+      "period": "present",
+      "highlights": []
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-myd4msu6-bu8l",
+      "degree": "10th",
+      "institution": "Sarojini Naidu Memorial High School",
+      "location": "Hyderabad",
+      "period": "2019-2020",
+      "percentage": "9.2",
+      "details": ""
+    },
+    {
+      "id": "edu-myd4m0nv-xed4",
+      "degree": "Diploma",
+      "institution": "Anurag College Of Engineering",
+      "location": "hyderabad",
+      "period": "2020-2024",
+      "percentage": "5.35",
+      "details": ""
+    },
+    {
+      "id": "edu-1",
+      "degree": "B.Tech in Cybersecurity",
+      "institution": "AVN institute of engineering and technology",
+      "location": "hyderabad",
+      "period": "Final Year (Pursuing)",
+      "percentage": "7.02",
+      "details": "Currently pursuing Bachelor of Technology in Cybersecurity."
+    }
+  ],
+  "skills": [
+    {
+      "name": "C",
+      "category": "Programming"
+    },
+    {
+      "name": "C++",
+      "category": "Programming"
+    },
+    {
+      "name": "Python",
+      "category": "Programming"
+    },
+    {
+      "name": "Web Development",
+      "category": "Web & Tech"
+    },
+    {
+      "name": "Data Analytic",
+      "category": "General"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-myd4gchn-9oaj",
+      "title": "•\tDeepfake and misinformation detection web application.",
+      "category": "Artificial Intelligence (AI) and Machine Learning (ML)",
+      "description": "Developed an AI-powered web application to detect deepfake images, videos, and misleading information using machine learning and deep learning techniques.",
+      "impact": "",
+      "tags": [],
+      "url": ""
+    }
+  ],
+  "contact": {
+    "email": "chandu54655@gmail.com",
+    "phone": "+918688246713",
+    "location": "Hyderabad",
+    "linkedin": "https://www.linkedin.com/in/chandu-tarigoppula-81b282263/",
+    "github": "",
+    "website": ""
+  },
+  "updatedAt": "2027-01-01T15:14:27.878Z"
+}
